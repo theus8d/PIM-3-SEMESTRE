@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: petconexao-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: petconexao
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./Scripts/database.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - petconexao-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: petconexao-api
+    environment:
+      ConnectionStrings__DefaultConnection: "${DATABASE_URL:-server=mysql;database=petconexao;user=root;password=root;}"
+      Jwt__Key: "${JWT_SECRET_KEY}"
+      Jwt__Issuer: "petconexao-api"
+      Jwt__Audience: "petconexao-app"
+      ASPNETCORE_ENVIRONMENT: Development
+    ports:
+      - "5000:5000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - petconexao-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: petconexao-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - petconexao-network
+    command: redis-server --appendonly yes
+
+volumes:
+  mysql_data:
+
+networks:
+  petconexao-network:
+    driver: bridge

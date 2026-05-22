@@ -1,0 +1,64 @@
+# Binaries, caches
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+*.dll
+*.exe
+*.o
+*.so
+*.dylib
+
+# Packages
+*.nupkg
+*.snupkg
+packages/
+
+# Logs
+logs/
+*.log
+
+# User-specific stuff
+.vs/
+.vscode/
+*.user
+*.suo
+*.VisualStudio.db
+*.VisualStudioCode
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+appsettings.Development.json
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+
+# NUnit
+TestResults/
+
+# Dependencies
+node_modules/
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# Test Coverage
+coverage/
+*.trx
+
+# Docker
+.dockerignore
+
+# OS
+Thumbs.db

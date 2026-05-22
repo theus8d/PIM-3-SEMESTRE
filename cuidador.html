@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Cuidador — PetConexão</title>
+    <meta name="description" content="Gerencie seus agendamentos, agenda e solicitações na PetConexão.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Css/cuidador.css">
+</head>
+<body>
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <a href="index.html" class="topbar-logo"><i class="fas fa-paw"></i> PetConexão</a>
+        <div class="topbar-user">
+            <div class="topbar-avatar" id="topbarAvatar">C</div>
+            <span id="topbarName">Cuidador</span>
+            <a href="index.html" class="btn-topbar"><i class="fas fa-home"></i> Início</a>
+            <button class="btn-topbar danger" onclick="fazerLogout()"><i class="fas fa-sign-out-alt"></i> Sair</button>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+            <div>
+                <div class="welcome-title">Olá, <span id="welcomeName">Cuidador</span>! 👋</div>
+                <div class="welcome-subtitle" id="welcomeDate">Carregando...</div>
+            </div>
+            <span class="badge-cuidador"><i class="fas fa-shield-alt"></i> Portal do Cuidador</span>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon yellow"><i class="fas fa-clock"></i></div>
+                <div>
+                    <div class="stat-val" id="statPendente">0</div>
+                    <div class="stat-label">Aguardando resposta</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fas fa-calendar-check"></i></div>
+                <div>
+                    <div class="stat-val" id="statConfirmado">0</div>
+                    <div class="stat-label">Confirmados</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fas fa-star"></i></div>
+                <div>
+                    <div class="stat-val" id="statConcluido">0</div>
+                    <div class="stat-label">Concluídos</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple"><i class="fas fa-dollar-sign"></i></div>
+                <div>
+                    <div class="stat-val" id="statReceita">R$0</div>
+                    <div class="stat-label">Receita total</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+
+            <!-- Left: Agendamentos -->
+            <div>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-inbox"></i> Solicitações Recebidas</div>
+                    <div class="filter-bar">
+                        <button class="btn-filter active" data-filter="todos">Todos</button>
+                        <button class="btn-filter" data-filter="pendente">⏳ Pendentes</button>
+                        <button class="btn-filter" data-filter="confirmado">✅ Confirmados</button>
+                        <button class="btn-filter" data-filter="concluido">⭐ Concluídos</button>
+                        <button class="btn-filter" data-filter="cancelado">❌ Cancelados</button>
+                    </div>
+                    <div id="listaAgendamentos">
+                        <div class="empty-state">
+                            <i class="fas fa-calendar-plus"></i>
+                            <p>Nenhuma solicitação ainda.<br>Quando donos de pet solicitarem seus serviços,<br>aparecerão aqui!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Calendar + Profile -->
+            <div>
+                <!-- Calendário -->
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-calendar-alt"></i> Calendário</div>
+                    <div class="cal-nav">
+                        <button class="cal-nav-btn" onclick="calMes(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <span class="cal-month" id="calTitle">—</span>
+                        <button class="cal-nav-btn" onclick="calMes(1)"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="cal-grid" id="calGrid"></div>
+                    <div style="margin-top:12px;font-size:11px;color:rgba(255,255,255,0.4);display:flex;gap:12px;flex-wrap:wrap">
+                        <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#10b981;margin-right:4px"></span>Com agendamento</span>
+                        <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#667eea;margin-right:4px"></span>Hoje</span>
+                    </div>
+                </div>
+
+                <!-- Perfil -->
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-user-circle"></i> Meu Perfil</div>
+                    <div class="profile-row">
+                        <span class="profile-label">Nome</span>
+                        <span class="profile-val" id="pfNome">—</span>
+                    </div>
+                    <div class="profile-row">
+                        <span class="profile-label">E-mail</span>
+                        <span class="profile-val" id="pfEmail">—</span>
+                    </div>
+                    <div class="profile-row">
+                        <span class="profile-label">Tipo</span>
+                        <span class="profile-val"><span class="tag"><i class="fas fa-paw"></i> Cuidador</span></span>
+                    </div>
+                    <div class="profile-row">
+                        <span class="profile-label">Status</span>
+                        <span class="profile-val"><span class="tag green">● Ativo</span></span>
+                    </div>
+                    <div class="profile-row">
+                        <span class="profile-label">Serviços</span>
+                        <span class="profile-val">
+                            <span class="tag"><i class="fas fa-home"></i> Hospedagem</span>
+                            <span class="tag"><i class="fas fa-sun"></i> Creche</span>
+                            <span class="tag"><i class="fas fa-dog"></i> Passeio</span>
+                        </span>
+                    </div>
+                    <div class="info-note">
+                        <i class="fas fa-info-circle"></i>
+                        Os agendamentos são compartilhados via localStorage em modo demo.<br>
+                        Faça um agendamento como Dono de Pet para ver aqui!
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="JS/cuidador.js"></script>
+</body>
+</html>
