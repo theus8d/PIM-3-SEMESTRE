@@ -6,6 +6,10 @@ using PetConexaoAPI.Data;
 using PetConexaoAPI.DTOs;
 using PetConexaoAPI.Models;
 using PetConexaoAPI.Services;
+<<<<<<< HEAD
+=======
+using PetConexaoAPI.Services.Utils;
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 using System.Security.Claims;
 
 namespace PetConexaoAPI.Controllers
@@ -89,9 +93,12 @@ namespace PetConexaoAPI.Controllers
                 _logger.LogInformation("✅ Agendamento criado com sucesso: {AgendamentoId}", agendamento.Id);
                 await _auditService.LogAuditAsync(agendamento.UsuarioId, "Agendamento", "CREATE", agendamento.Id.ToString(), agendamento);
 
+<<<<<<< HEAD
                 var cliente = await _context.Usuarios.FindAsync(agendamento.UsuarioId);
                 var cuidador = await _context.Cuidadores.FindAsync(agendamento.CuidadorId);
 
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                 var response = new AgendamentoResponseDTO
                 {
                     Id = agendamento.Id,
@@ -99,6 +106,7 @@ namespace PetConexaoAPI.Controllers
                     CuidadorId = agendamento.CuidadorId,
                     Data = agendamento.Data,
                     Status = agendamento.Status,
+<<<<<<< HEAD
                     PetNome = agendamento.PetNome,
                     PetTipo = agendamento.PetTipo,
                     PetPorte = agendamento.PetPorte,
@@ -111,6 +119,8 @@ namespace PetConexaoAPI.Controllers
                     ClienteEmail = cliente?.Email,
                     CuidadorNome = cuidador?.Nome,
                     Cidade = cuidador?.Cidade,
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                     CriadoEm = agendamento.CriadoEm
                 };
 
@@ -156,6 +166,7 @@ namespace PetConexaoAPI.Controllers
                     .Where(a => a.UsuarioId == usuarioId)
                     .CountAsync();
 
+<<<<<<< HEAD
                 var agendamentosRaw = await _context.Agendamentos
                     .Where(a => a.UsuarioId == usuarioId)
                     .OrderByDescending(a => a.CheckIn)
@@ -170,12 +181,21 @@ namespace PetConexaoAPI.Controllers
                     var cuidador = await _context.Cuidadores.FindAsync(a.CuidadorId);
 
                     agendamentos.Add(new AgendamentoResponseDTO
+=======
+                var agendamentos = await _context.Agendamentos
+                    .Where(a => a.UsuarioId == usuarioId)
+                    .OrderByDescending(a => a.Data)
+                    .Skip((page - 1) * pageSize)
+                    .Take(pageSize)
+                    .Select(a => new AgendamentoResponseDTO
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                     {
                         Id = a.Id,
                         UsuarioId = a.UsuarioId,
                         CuidadorId = a.CuidadorId,
                         Data = a.Data,
                         Status = a.Status,
+<<<<<<< HEAD
                         PetNome = a.PetNome,
                         PetTipo = a.PetTipo,
                         PetPorte = a.PetPorte,
@@ -191,6 +211,11 @@ namespace PetConexaoAPI.Controllers
                         CriadoEm = a.CriadoEm
                     });
                 }
+=======
+                        CriadoEm = a.CriadoEm
+                    })
+                    .ToListAsync();
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 
                 var response = new PaginatedResponse<AgendamentoResponseDTO>
                 {
@@ -228,19 +253,27 @@ namespace PetConexaoAPI.Controllers
                     return Unauthorized(new { mensagem = "Usuário não autenticado" });
                 }
 
+<<<<<<< HEAD
                 var caregiver = await _context.Cuidadores.FirstOrDefaultAsync(c => c.UsuarioId == usuarioLogadoId);
                 var isCaregiverResponsavel = caregiver != null && caregiver.Id == agendamento.CuidadorId;
 
                 // Impedir que usuário acesse agendamento de outro (a menos que seja o Cuidador do agendamento ou Admin)
                 if (usuarioLogadoId != agendamento.UsuarioId && !isCaregiverResponsavel && !User.IsInRole("Admin"))
+=======
+                // Impedir que usuário acesse agendamento de outro (a menos que seja Admin)
+                if (usuarioLogadoId != agendamento.UsuarioId && !User.IsInRole("Admin"))
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                 {
                     _logger.LogWarning("⚠️  Tentativa de acesso não autorizado ao agendamento {AgendamentoId} por usuário {UserId}", id, usuarioLogadoId);
                     return Forbid();
                 }
 
+<<<<<<< HEAD
                 var cliente = await _context.Usuarios.FindAsync(agendamento.UsuarioId);
                 var cuidador = await _context.Cuidadores.FindAsync(agendamento.CuidadorId);
 
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                 var response = new AgendamentoResponseDTO
                 {
                     Id = agendamento.Id,
@@ -248,6 +281,7 @@ namespace PetConexaoAPI.Controllers
                     CuidadorId = agendamento.CuidadorId,
                     Data = agendamento.Data,
                     Status = agendamento.Status,
+<<<<<<< HEAD
                     PetNome = agendamento.PetNome,
                     PetTipo = agendamento.PetTipo,
                     PetPorte = agendamento.PetPorte,
@@ -260,6 +294,8 @@ namespace PetConexaoAPI.Controllers
                     ClienteEmail = cliente?.Email,
                     CuidadorNome = cuidador?.Nome,
                     Cidade = cuidador?.Cidade,
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                     CriadoEm = agendamento.CriadoEm
                 };
 
@@ -296,11 +332,16 @@ namespace PetConexaoAPI.Controllers
                     return Unauthorized(new { mensagem = "Usuário não autenticado" });
                 }
 
+<<<<<<< HEAD
                 var caregiver = await _context.Cuidadores.FirstOrDefaultAsync(c => c.UsuarioId == usuarioLogadoId);
                 var isCaregiverResponsavel = caregiver != null && caregiver.Id == agendamento.CuidadorId;
 
                 // Impedir que usuário atualize agendamento de outro (a menos que seja o Cuidador do agendamento ou Admin)
                 if (usuarioLogadoId != agendamento.UsuarioId && !isCaregiverResponsavel && !User.IsInRole("Admin"))
+=======
+                // Impedir que usuário atualize agendamento de outro (a menos que seja Admin)
+                if (usuarioLogadoId != agendamento.UsuarioId && !User.IsInRole("Admin"))
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                 {
                     _logger.LogWarning("⚠️  Tentativa de atualizar agendamento não autorizada {AgendamentoId} por usuário {UserId}", id, usuarioLogadoId);
                     return Forbid();
@@ -332,9 +373,12 @@ namespace PetConexaoAPI.Controllers
                 _logger.LogInformation("✅ Agendamento atualizado com sucesso: {AgendamentoId}", id);
                 await _auditService.LogAuditAsync(agendamento.UsuarioId, "Agendamento", "UPDATE", id.ToString(), agendamento);
 
+<<<<<<< HEAD
                 var cliente = await _context.Usuarios.FindAsync(agendamento.UsuarioId);
                 var cuidador = await _context.Cuidadores.FindAsync(agendamento.CuidadorId);
 
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                 var response = new AgendamentoResponseDTO
                 {
                     Id = agendamento.Id,
@@ -342,6 +386,7 @@ namespace PetConexaoAPI.Controllers
                     CuidadorId = agendamento.CuidadorId,
                     Data = agendamento.Data,
                     Status = agendamento.Status,
+<<<<<<< HEAD
                     PetNome = agendamento.PetNome,
                     PetTipo = agendamento.PetTipo,
                     PetPorte = agendamento.PetPorte,
@@ -354,6 +399,8 @@ namespace PetConexaoAPI.Controllers
                     ClienteEmail = cliente?.Email,
                     CuidadorNome = cuidador?.Nome,
                     Cidade = cuidador?.Cidade,
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                     CriadoEm = agendamento.CriadoEm
                 };
 
@@ -413,6 +460,7 @@ namespace PetConexaoAPI.Controllers
                 return StatusCode(500, new { erro = "Erro ao cancelar agendamento" });
             }
         }
+<<<<<<< HEAD
 
         [HttpGet("cuidador/meus-agendamentos")]
         public async Task<IActionResult> ListarAgendamentosCuidador()
@@ -473,6 +521,8 @@ namespace PetConexaoAPI.Controllers
                 return StatusCode(500, new { erro = "Erro ao listar agendamentos do cuidador" });
             }
         }
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
     }
 }
 

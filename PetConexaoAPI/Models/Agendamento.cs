@@ -20,6 +20,7 @@ namespace PetConexaoAPI.Models
         [StringLength(50)]
         public string? Status { get; set; } = "pendente";
 
+<<<<<<< HEAD
         [Required(ErrorMessage = "Nome do pet é obrigatório")]
         [StringLength(100)]
         public string? PetNome { get; set; }
@@ -47,6 +48,8 @@ namespace PetConexaoAPI.Models
         [Required(ErrorMessage = "Valor total é obrigatório")]
         public decimal Total { get; set; }
 
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
         public DateTime CriadoEm { get; set; } = DateTime.UtcNow;
         public DateTime? AtualizadoEm { get; set; }
     }

@@ -1,6 +1,9 @@
 using StackExchange.Redis;
 using System.Text.Json;
+<<<<<<< HEAD
 using Microsoft.Extensions.Caching.Memory;
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 
 namespace PetConexaoAPI.Services
 {
@@ -102,6 +105,7 @@ namespace PetConexaoAPI.Services
             }
         }
     }
+<<<<<<< HEAD
 
     public class InMemoryCacheService : ICacheService
     {
@@ -168,4 +172,6 @@ namespace PetConexaoAPI.Services
             return Task.CompletedTask;
         }
     }
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 }

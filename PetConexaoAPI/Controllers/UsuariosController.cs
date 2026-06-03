@@ -7,6 +7,10 @@ using PetConexaoAPI.Data;
 using PetConexaoAPI.DTOs;
 using PetConexaoAPI.Models;
 using PetConexaoAPI.Services;
+<<<<<<< HEAD
+=======
+using PetConexaoAPI.Services.Utils;
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 
 namespace PetConexaoAPI.Controllers
 {
@@ -211,7 +215,10 @@ namespace PetConexaoAPI.Controllers
                         Nome = usuario.Nome,
                         Email = usuario.Email,
                         Telefone = usuario.Telefone,
+<<<<<<< HEAD
                         Role = usuario.Role,
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                         CriadoEm = usuario.CriadoEm
                     },
                     AccessToken = accessToken,
@@ -267,7 +274,10 @@ namespace PetConexaoAPI.Controllers
                     Nome = usuario.Nome,
                     Email = usuario.Email,
                     Telefone = usuario.Telefone,
+<<<<<<< HEAD
                     Role = usuario.Role,
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                     CriadoEm = usuario.CriadoEm
                 };
 
@@ -489,6 +499,7 @@ namespace PetConexaoAPI.Controllers
                 return StatusCode(500, new { erro = "Erro ao gerar token CSRF" });
             }
         }
+<<<<<<< HEAD
 
         [HttpPost("cadastro-cuidador")]
         [Consumes("multipart/form-data")]
@@ -564,6 +575,8 @@ namespace PetConexaoAPI.Controllers
                 return StatusCode(500, new { erro = "Erro ao cadastrar cuidador" });
             }
         }
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
     }
 }
 

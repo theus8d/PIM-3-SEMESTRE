@@ -67,11 +67,17 @@ namespace PetConexaoAPI.Validators
                 .GreaterThan(0).WithMessage("CuidadorId é obrigatório");
 
             RuleFor(x => x.Data)
+<<<<<<< HEAD
                 .NotEmpty().WithMessage("Data é obrigatória");
+=======
+                .NotEmpty().WithMessage("Data é obrigatória")
+                .GreaterThan(DateTime.UtcNow).WithMessage("Data não pode ser no passado");
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 
             RuleFor(x => x.Status)
                 .Must(s => s == null || new[] { "pendente", "confirmado", "cancelado", "concluído" }.Contains(s))
                 .WithMessage("Status inválido");
+<<<<<<< HEAD
 
             RuleFor(x => x.PetNome)
                 .NotEmpty().WithMessage("Nome do pet é obrigatório")
@@ -94,6 +100,8 @@ namespace PetConexaoAPI.Validators
 
             RuleFor(x => x.Total)
                 .GreaterThanOrEqualTo(0).WithMessage("Valor total não pode ser negativo");
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
         }
     }
 

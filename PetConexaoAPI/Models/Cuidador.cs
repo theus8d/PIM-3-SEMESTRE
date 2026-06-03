@@ -23,11 +23,14 @@ namespace PetConexaoAPI.Models
         [Range(0, 5, ErrorMessage = "Avaliação deve estar entre 0 e 5")]
         public decimal Avaliacao { get; set; } = 0;
 
+<<<<<<< HEAD
         [StringLength(10)]
         public string? Cep { get; set; }
 
         public int? UsuarioId { get; set; }
 
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
         public DateTime CriadoEm { get; set; } = DateTime.UtcNow;
         public DateTime? AtualizadoEm { get; set; }
     }

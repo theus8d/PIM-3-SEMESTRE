@@ -9,7 +9,10 @@ namespace PetConexaoAPI.DTOs
         public string? Nome { get; set; }
         public string? Email { get; set; }
         public string? Telefone { get; set; }
+<<<<<<< HEAD
         public string? Role { get; set; }
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
         public DateTime CriadoEm { get; set; }
     }
 

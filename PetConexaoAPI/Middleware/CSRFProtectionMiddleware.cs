@@ -29,7 +29,10 @@ namespace PetConexaoAPI.Middleware
             "/api/v1/usuarios/csrf-token",      // GET token
             "/api/v1/usuarios/login",            // Login público
             "/api/v1/usuarios/cadastro",         // Cadastro público
+<<<<<<< HEAD
             "/api/v1/usuarios/cadastro-cuidador", // Cadastro de cuidador público
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
             "/api/v1/usuarios/logout",           // Logout usa refresh token
             "/health",                           // Health check
             "/swagger",                          // Swagger/documentação

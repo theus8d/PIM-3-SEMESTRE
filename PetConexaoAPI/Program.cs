@@ -18,6 +18,7 @@ using PetConexaoAPI.DTOs;
 // Criar WebApplicationBuilder
 var builder = WebApplication.CreateBuilder(args);
 
+<<<<<<< HEAD
 // Carregar variáveis do arquivo .env.local se ele existir
 var envPath = Path.Combine(Directory.GetCurrentDirectory(), ".env.local");
 if (File.Exists(envPath))
@@ -38,6 +39,8 @@ if (File.Exists(envPath))
     }
 }
 
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 // ==================== VALIDAÇÃO DE VARIÁVEIS DE AMBIENTE CRÍTICAS ====================
 // Falha rápido se configuração essencial está faltando
 var jwtSecretKey = Environment.GetEnvironmentVariable("JWT_SECRET_KEY")
@@ -110,10 +113,13 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+<<<<<<< HEAD
 Console.WriteLine($"[DEBUG] Resolved JWT_SECRET_KEY: {jwtSecretKey}");
 Console.WriteLine($"[DEBUG] Resolved DATABASE_URL: {databaseConnection}");
 Console.WriteLine($"[DEBUG] Resolved REDIS_URL: {redisConnection}");
 
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 // Database
 builder.Services.AddDbContext<PetConexaoContext>(options =>
     options.UseMySql(databaseConnection, ServerVersion.AutoDetect(databaseConnection)));
@@ -197,9 +203,12 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddTransient<IValidator<Usuario>, UsuarioValidator>();
 builder.Services.AddTransient<IValidator<LoginRequest>, LoginRequestValidator>();
 
+<<<<<<< HEAD
 // Registrar IMemoryCache para fallback
 builder.Services.AddMemoryCache();
 
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 // Redis Cache - NOVO FASE 2: Cache Invalidation
 try
 {
@@ -210,8 +219,14 @@ try
 }
 catch (Exception ex)
 {
+<<<<<<< HEAD
     Log.Warning(ex, "❌ Falha ao conectar Redis - ativando fallback de cache em memória local");
     builder.Services.AddScoped<ICacheService, InMemoryCacheService>();
+=======
+    Log.Warning(ex, "❌ Falha ao conectar Redis - cache em memória desabilitado");
+    // Não registrar ICacheService se Redis não estiver disponível
+    // Controllers que dependem de ICacheService falharão se Redis estiver inativo
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 }
 
 // ==================== CONSTRUIR APP ====================

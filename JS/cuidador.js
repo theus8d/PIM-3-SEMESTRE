@@ -7,7 +7,10 @@
     // =====================================================================
     // ESTADO
     // =====================================================================
+<<<<<<< HEAD
     const API_BASE_URL = 'http://localhost:5000/api/v1';
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
     let agendamentos = [];
     let cuidadorUser = null;
     let calDate = new Date();
@@ -16,17 +19,29 @@
     // =====================================================================
     // INICIALIZAÇÃO
     // =====================================================================
+<<<<<<< HEAD
     async function init() {
+=======
+    function init() {
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
         const stored = localStorage.getItem('usuarioLogado');
         if (!stored) { window.location.href = 'index.html'; return; }
 
         try { cuidadorUser = JSON.parse(stored); } catch { window.location.href = 'index.html'; return; }
 
+<<<<<<< HEAD
         const tipo = (cuidadorUser.perfil || cuidadorUser.tipo || cuidadorUser.role || '').toLowerCase();
         if (tipo !== 'cuidador') { window.location.href = 'index.html'; return; }
 
         aplicarDadosUsuario();
         await carregarAgendamentos();
+=======
+        const tipo = (cuidadorUser.perfil || cuidadorUser.tipo || '').toLowerCase();
+        if (tipo !== 'cuidador') { window.location.href = 'index.html'; return; }
+
+        aplicarDadosUsuario();
+        carregarAgendamentos();
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
         renderStats();
         renderLista();
         renderCal();
@@ -63,6 +78,7 @@
     // =====================================================================
     // AGENDAMENTOS
     // =====================================================================
+<<<<<<< HEAD
     async function carregarAgendamentos() {
         const token = localStorage.getItem('token');
         const isDemo = !token || token.startsWith('demo-');
@@ -89,6 +105,10 @@
         } else {
             agendamentos = JSON.parse(localStorage.getItem('meusAgendamentos') || '[]');
         }
+=======
+    function carregarAgendamentos() {
+        agendamentos = JSON.parse(localStorage.getItem('meusAgendamentos') || '[]');
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
     }
 
     function salvarAgendamentos() {
@@ -96,6 +116,7 @@
     }
 
     function renderStats() {
+<<<<<<< HEAD
         const token = localStorage.getItem('token');
         const isDemo = !token || token.startsWith('demo-');
         const meusAgs = isDemo ? agendamentos.filter(a => a.cuidadorId === cuidadorUser.id) : agendamentos;
@@ -104,6 +125,12 @@
         const conf  = meusAgs.filter(a => a.status === 'confirmado').length;
         const conc  = meusAgs.filter(a => a.status === 'concluido').length;
         const rec   = meusAgs.filter(a => a.status === 'concluido').reduce((s, a) => s + (a.total || 0), 0);
+=======
+        const pend  = agendamentos.filter(a => a.status === 'pendente').length;
+        const conf  = agendamentos.filter(a => a.status === 'confirmado').length;
+        const conc  = agendamentos.filter(a => a.status === 'concluido').length;
+        const rec   = agendamentos.filter(a => a.status === 'concluido').reduce((s, a) => s + (a.total || 0), 0);
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 
         setEl('statPendente',  pend);
         setEl('statConfirmado', conf);
@@ -115,6 +142,7 @@
         const el = document.getElementById('listaAgendamentos');
         if (!el) return;
 
+<<<<<<< HEAD
         const token = localStorage.getItem('token');
         const isDemo = !token || token.startsWith('demo-');
         const meusAgs = isDemo ? agendamentos.filter(a => a.cuidadorId === cuidadorUser.id) : agendamentos;
@@ -122,6 +150,11 @@
         const filtrado = filtroAtivo === 'todos'
             ? meusAgs
             : meusAgs.filter(a => a.status === filtroAtivo);
+=======
+        const filtrado = filtroAtivo === 'todos'
+            ? agendamentos
+            : agendamentos.filter(a => a.status === filtroAtivo);
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 
         if (!filtrado.length) {
             el.innerHTML = `<div class="empty-state">
@@ -167,10 +200,17 @@
         return `<div class="ag-item">
             <div class="ag-icon ${ag.status}"><i class="fas ${icon}"></i></div>
             <div class="ag-info">
+<<<<<<< HEAD
                 <h6>🐾 ${ag.petNome || 'Pet'} (${ag.petTipo || ''}, ${ag.petPorte || ''}) &nbsp;·&nbsp; <i class="fas fa-user-circle"></i> ${ag.clienteNome || 'Dono de Pet'}</h6>
                 <p><i class="fas fa-concierge-bell" style="margin-right:4px;color:#667eea"></i>${servico} &nbsp;·&nbsp; <i class="fas fa-calendar" style="margin-right:4px;color:#667eea"></i>${dataIn}${dataOut}</p>
                 <p><i class="fas fa-tag" style="margin-right:4px;color:#C850C0"></i>${total} ${criadoEm ? '&nbsp;·&nbsp; Solicitado em ' + criadoEm : ''}</p>
                 ${ag.notes || ag.notas ? `<p style="font-style:italic;color:rgba(255,255,255,0.45);margin-top:3px"><i class="fas fa-sticky-note" style="margin-right:4px"></i>${ag.notes || ag.notas}</p>` : ''}
+=======
+                <h6>🐾 ${ag.petNome || 'Pet'} (${ag.petTipo || ''}, porte ${ag.petPorte || ''})</h6>
+                <p><i class="fas fa-concierge-bell" style="margin-right:4px;color:#667eea"></i>${servico} &nbsp;·&nbsp; <i class="fas fa-calendar" style="margin-right:4px;color:#667eea"></i>${dataIn}${dataOut}</p>
+                <p><i class="fas fa-tag" style="margin-right:4px;color:#C850C0"></i>${total} ${criadoEm ? '&nbsp;·&nbsp; Solicitado em ' + criadoEm : ''}</p>
+                ${ag.notas ? `<p style="font-style:italic;color:rgba(255,255,255,0.45);margin-top:3px"><i class="fas fa-sticky-note" style="margin-right:4px"></i>${ag.notas}</p>` : ''}
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                 <div><span class="ag-badge badge-${ag.status}">${ag.status}</span></div>
                 ${actions}
             </div>
@@ -180,6 +220,7 @@
     // =====================================================================
     // AÇÕES DOS AGENDAMENTOS
     // =====================================================================
+<<<<<<< HEAD
     async function atualizarAgendamentoOnline(ag) {
         const token = localStorage.getItem('token');
         const headers = window.CSRFManager ? window.CSRFManager.getHeaders() : {
@@ -238,10 +279,16 @@
             salvarAgendamentos();
         }
 
+=======
+    function aceitarAg(idx) {
+        agendamentos[idx].status = 'confirmado';
+        salvarAgendamentos();
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
         renderStats(); renderLista(); renderCal();
         mostrarToast('✅ Agendamento confirmado com sucesso!', 'green');
     }
 
+<<<<<<< HEAD
     async function recusarAg(idx) {
         if (!confirm('Tem certeza que deseja recusar esta solicitação?')) return;
         const ag = agendamentos[idx];
@@ -261,10 +308,17 @@
             salvarAgendamentos();
         }
 
+=======
+    function recusarAg(idx) {
+        if (!confirm('Tem certeza que deseja recusar esta solicitação?')) return;
+        agendamentos[idx].status = 'cancelado';
+        salvarAgendamentos();
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
         renderStats(); renderLista(); renderCal();
         mostrarToast('❌ Solicitação recusada.', 'red');
     }
 
+<<<<<<< HEAD
     async function concluirAg(idx) {
         const ag = agendamentos[idx];
         const token = localStorage.getItem('token');
@@ -283,6 +337,11 @@
             salvarAgendamentos();
         }
 
+=======
+    function concluirAg(idx) {
+        agendamentos[idx].status = 'concluido';
+        salvarAgendamentos();
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
         renderStats(); renderLista(); renderCal();
         mostrarToast('🎉 Serviço marcado como concluído!', 'green');
     }
@@ -318,6 +377,7 @@
         const daysInMonth = new Date(y, m + 1, 0).getDate();
         const today       = new Date();
 
+<<<<<<< HEAD
         // Dias com agendamentos confirmados ou pendentes neste mês do cuidador
         const daysWithAg = new Set();
         const token = localStorage.getItem('token');
@@ -328,6 +388,15 @@
             .forEach(a => {
                 if (a.checkIn) {
                     const d = new Date(a.checkIn.split('T')[0] + 'T12:00:00');
+=======
+        // Dias com agendamentos confirmados ou pendentes neste mês
+        const daysWithAg = new Set();
+        agendamentos
+            .filter(a => a.status === 'confirmado' || a.status === 'pendente')
+            .forEach(a => {
+                if (a.checkIn) {
+                    const d = new Date(a.checkIn + 'T12:00:00');
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                     if (d.getFullYear() === y && d.getMonth() === m) daysWithAg.add(d.getDate());
                 }
             });
@@ -370,7 +439,10 @@
     function fazerLogout() {
         localStorage.removeItem('usuarioLogado');
         localStorage.removeItem('token');
+<<<<<<< HEAD
         if (window.CSRFManager) window.CSRFManager.clear();
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
         window.location.href = 'index.html';
     }
     window.fazerLogout = fazerLogout;

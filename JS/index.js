@@ -409,7 +409,11 @@ window.abrirPerfilCuidador = abrirPerfilCuidador;
 // =====================================================================
 // AGENDAMENTO — Fluxo guiado em 3 etapas
 // =====================================================================
+<<<<<<< HEAD
 let agState = { cuidadorId: null, cuidador: null, petNome: '', petTipo: 'Cão', petPorte: 'Médio', petIdade: '', notas: '', dataCheckIn: null, dataCheckOut: null, servicos: ['hospedagem'] };
+=======
+let agState = { cuidadorId: null, cuidador: null, petNome: '', petTipo: 'Cão', petPorte: 'Médio', petIdade: '', notas: '', dataCheckIn: null, dataCheckOut: null, servico: 'hospedagem' };
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 
 function abrirAgendamento(cuidadorId) {
     if (!usuarioLogado) {
@@ -425,7 +429,11 @@ function abrirAgendamento(cuidadorId) {
     }
     const cuidador = cuidadoresData.find(c => c.id === cuidadorId);
     if (!cuidador) return;
+<<<<<<< HEAD
     agState = { cuidadorId, cuidador, petNome: '', petTipo: 'Cão', petPorte: 'Médio', petIdade: '', notas: '', dataCheckIn: null, dataCheckOut: null, servicos: ['hospedagem'] };
+=======
+    agState = { cuidadorId, cuidador, petNome: '', petTipo: 'Cão', petPorte: 'Médio', petIdade: '', notas: '', dataCheckIn: null, dataCheckOut: null, servico: 'hospedagem' };
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
     const banner = document.getElementById('agCuidadorBanner');
     if (banner) {
         const stars = Math.round(cuidador.estrelas);
@@ -497,6 +505,7 @@ function agRenderStep1() {
     </div>`;
 }
 
+<<<<<<< HEAD
 function agToggleService(s) {
     if (!agState.servicos) agState.servicos = [];
     const idx = agState.servicos.indexOf(s);
@@ -524,6 +533,8 @@ function agToggleService(s) {
 }
 window.agToggleService = agToggleService;
 
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 function agRenderStep2() {
     const c = agState.cuidador;
     const precos = { hospedagem: c.preco, creche: Math.round(c.preco*0.7), passeio: Math.round(c.preco*0.5) };
@@ -531,6 +542,7 @@ function agRenderStep2() {
     const nights = agState.dataCheckIn && agState.dataCheckOut
         ? Math.max(1, Math.round((new Date(agState.dataCheckOut) - new Date(agState.dataCheckIn)) / 86400000))
         : (agState.dataCheckIn ? 1 : 0);
+<<<<<<< HEAD
     
     let sumServicos = 0;
     (agState.servicos || ['hospedagem']).forEach(s => {
@@ -538,6 +550,9 @@ function agRenderStep2() {
     });
     const total = nights * sumServicos;
 
+=======
+    const total = nights * (precos[agState.servico] || c.preco);
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
     const datesHtml = disp.length === 0
         ? '<div class="alert alert-warning">Nenhuma data disponível para este cuidador no momento.</div>'
         : '<div class="ag-dates-grid">' + disp.map(d => {
@@ -556,6 +571,7 @@ function agRenderStep2() {
             ${agState.dataCheckOut ? `<div><i class="fas fa-sign-out-alt text-danger me-1"></i><strong>Check-out:</strong> ${new Date(agState.dataCheckOut+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'})}</div>` : '<div class="text-muted small"><i class="fas fa-hand-point-right me-1"></i>Selecione o check-out ou deixe para 1 dia.</div>'}
           </div>`
         : '<div class="ag-no-date"><i class="fas fa-calendar-plus me-2"></i>Selecione a data de check-in acima</div>';
+<<<<<<< HEAD
     
     const serviceList = ['hospedagem','creche','passeio'];
     const icons = {hospedagem:'fas fa-home',creche:'fas fa-sun',passeio:'fas fa-dog'};
@@ -570,6 +586,18 @@ function agRenderStep2() {
                         const isSel = (agState.servicos || ['hospedagem']).includes(s);
                         return `<label class="ag-service-option ${isSel?'selected':''}">
                             <input type="checkbox" name="agServico" value="${s}" ${isSel?'checked':''} onchange="agToggleService('${s}')">
+=======
+    return `<div>
+        <div class="row g-3">
+            <div class="col-12">
+                <h6 class="ag-section-title"><i class="fas fa-concierge-bell me-2 text-primary"></i>Tipo de Serviço</h6>
+                <div class="ag-service-grid">
+                    ${['hospedagem','creche','passeio'].map(s => {
+                        const icons = {hospedagem:'fas fa-home',creche:'fas fa-sun',passeio:'fas fa-dog'};
+                        const labels = {hospedagem:'Hospedagem',creche:'Creche',passeio:'Passeio'};
+                        return `<label class="ag-service-option ${agState.servico===s?'selected':''}">
+                            <input type="radio" name="agServico" value="${s}" ${agState.servico===s?'checked':''} onchange="agState.servico=this.value;agUpdatePriceDisplay()">
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                             <i class="${icons[s]}"></i>
                             <span class="ag-svc-name">${labels[s]}</span>
                             <span class="ag-svc-price">R$ ${precos[s]}/${s==='hospedagem'?'noite':'dia'}</span>
@@ -584,7 +612,11 @@ function agRenderStep2() {
             <div class="col-12">${dateDisplay}</div>
         </div>
         <div class="ag-price-box mt-3">
+<<<<<<< HEAD
             <div class="ag-price-row"><span>Serviços selecionados: <strong id="agSelectedServicesText">${(agState.servicos || ['hospedagem']).map(s=>labels[s]).join(', ')}</strong></span><span>${nights > 0 ? nights + ' dia(s)' : '—'}</span></div>
+=======
+            <div class="ag-price-row"><span>Serviço: <strong>${agState.servico}</strong></span><span>${nights > 0 ? nights + ' dia(s)' : '—'}</span></div>
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
             <div class="ag-price-row ag-price-total"><span><i class="fas fa-tag me-1"></i>Total estimado</span><span id="agTotalPrice">${nights > 0 ? 'R$ ' + total.toFixed(2).replace('.',',') : '—'}</span></div>
         </div>
         <div id="agStep2Err" class="alert alert-danger d-none mt-2"></div>
@@ -600,6 +632,7 @@ function agRenderStep3() {
     const precos = { hospedagem: c.preco, creche: Math.round(c.preco*0.7), passeio: Math.round(c.preco*0.5) };
     const nights = agState.dataCheckIn && agState.dataCheckOut
         ? Math.max(1, Math.round((new Date(agState.dataCheckOut) - new Date(agState.dataCheckIn)) / 86400000)) : 1;
+<<<<<<< HEAD
     
     let sumServicos = 0;
     (agState.servicos || ['hospedagem']).forEach(s => {
@@ -615,6 +648,14 @@ function agRenderStep3() {
         ['fas fa-user-circle','Cuidador',`${c.nome} — ${c.cidade}`],
         ['fas fa-paw','Pet',`${agState.petNome} (${agState.petTipo}, porte ${agState.petPorte}${agState.petIdade?' · '+agState.petIdade+' anos':''})`],
         ['fas fa-concierge-bell','Serviços', servicosFmt],
+=======
+    const total = nights * (precos[agState.servico] || c.preco);
+    const fmtDate = d => new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+    const rows = [
+        ['fas fa-user-circle','Cuidador',`${c.nome} — ${c.cidade}`],
+        ['fas fa-paw','Pet',`${agState.petNome} (${agState.petTipo}, porte ${agState.petPorte}${agState.petIdade?' · '+agState.petIdade+' anos':''})`],
+        ['fas fa-concierge-bell','Serviço',agState.servico.charAt(0).toUpperCase()+agState.servico.slice(1)],
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
         ['fas fa-sign-in-alt','Check-in', agState.dataCheckIn ? fmtDate(agState.dataCheckIn) : '—'],
         ...(agState.dataCheckOut ? [['fas fa-sign-out-alt','Check-out',fmtDate(agState.dataCheckOut)]] : []),
         ['fas fa-moon','Duração',nights + ' dia(s) / noite(s)'],
@@ -656,6 +697,7 @@ function agUpdatePriceDisplay() {
     const nights = agState.dataCheckIn && agState.dataCheckOut
         ? Math.max(1, Math.round((new Date(agState.dataCheckOut) - new Date(agState.dataCheckIn)) / 86400000))
         : (agState.dataCheckIn ? 1 : 0);
+<<<<<<< HEAD
     
     let sumServicos = 0;
     (agState.servicos || ['hospedagem']).forEach(s => {
@@ -664,6 +706,10 @@ function agUpdatePriceDisplay() {
     const total = nights * sumServicos;
     const el = document.getElementById('agTotalPrice');
     if (el) el.textContent = nights > 0 ? 'R$ ' + total.toFixed(2).replace('.',',') : '—';
+=======
+    const el = document.getElementById('agTotalPrice');
+    if (el) el.textContent = nights > 0 ? 'R$ ' + (nights*(precos[agState.servico]||c.preco)).toFixed(2).replace('.',',') : '—';
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
     document.querySelectorAll('.ag-service-option').forEach(o => o.classList.toggle('selected', o.querySelector('input')?.checked));
 }
 window.agUpdatePriceDisplay = agUpdatePriceDisplay;
@@ -685,11 +731,15 @@ function agNextStep(cur) {
         agState.notas = document.getElementById('agPetObs')?.value || '';
         renderAgStep(2);
     } else if (cur === 2) {
+<<<<<<< HEAD
         if (!agState.servicos || agState.servicos.length === 0) {
             const err = document.getElementById('agStep2Err');
             if (err) { err.classList.remove('d-none'); err.textContent = 'Selecione ao menos um serviço para continuar.'; }
             return;
         }
+=======
+        agState.servico = document.querySelector('input[name="agServico"]:checked')?.value || 'hospedagem';
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
         if (!agState.dataCheckIn) {
             const err = document.getElementById('agStep2Err');
             if (err) { err.classList.remove('d-none'); err.textContent = 'Selecione ao menos uma data de check-in para continuar.'; }
@@ -705,6 +755,7 @@ function agConfirmar() {
     const precos = { hospedagem: c.preco, creche: Math.round(c.preco*0.7), passeio: Math.round(c.preco*0.5) };
     const nights = agState.dataCheckIn && agState.dataCheckOut
         ? Math.max(1, Math.round((new Date(agState.dataCheckOut) - new Date(agState.dataCheckIn)) / 86400000)) : 1;
+<<<<<<< HEAD
     
     let sumServicos = 0;
     (agState.servicos || ['hospedagem']).forEach(s => {
@@ -790,6 +841,12 @@ function agConfirmar() {
         status: 'pendente',
         criadoEm: new Date().toISOString()
     });
+=======
+    const total = nights * (precos[agState.servico] || c.preco);
+    // Salva no localStorage
+    const lista = JSON.parse(localStorage.getItem('meusAgendamentos') || '[]');
+    lista.push({ id: Date.now(), cuidadorId: c.id, cuidadorNome: c.nome, cidade: c.cidade, petNome: agState.petNome, petTipo: agState.petTipo, petPorte: agState.petPorte, servico: agState.servico, checkIn: agState.dataCheckIn, checkOut: agState.dataCheckOut, notas: agState.notas, total, status: 'pendente', criadoEm: new Date().toISOString() });
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
     localStorage.setItem('meusAgendamentos', JSON.stringify(lista));
     bootstrap.Modal.getInstance(document.getElementById('agendamentoModal'))?.hide();
     showToast('Solicitação enviada! Aguarde confirmação do cuidador.', 'success');
@@ -1188,18 +1245,25 @@ document.getElementById('loginForm')?.addEventListener('submit', async function 
             localStorage.setItem('usuarioLogado', JSON.stringify(result.usuario));
             usuarioLogado = result.usuario;
 
+<<<<<<< HEAD
             // Inicializar CSRFManager para requisições seguras
             if (window.CSRFManager && result.accessToken) {
                 await window.CSRFManager.initialize(result.accessToken).catch(err => console.error(err));
             }
 
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
             delete tentativasLogin[email];
             localStorage.setItem('tentativasLogin', JSON.stringify(tentativasLogin));
             errorDiv.classList.add('d-none');
             bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
             
             // Redirecionar admin para o dashboard, cuidador para o portal
+<<<<<<< HEAD
             const perfil = (usuarioLogado.perfil || usuarioLogado.tipo || usuarioLogado.role || '').toLowerCase();
+=======
+            const perfil = (usuarioLogado.perfil || usuarioLogado.tipo || '').toLowerCase();
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
             if (perfil === 'admin' || perfil === 'administrador') {
                 showToast('Bem-vindo, Administrador! Redirecionando...', 'success');
                 setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200);
@@ -1402,6 +1466,7 @@ carregarDepoimentos();
 // AOS Animations
 if (typeof AOS !== 'undefined') AOS.init({ duration: 800, once: true, offset: 80 });
 
+<<<<<<< HEAD
 // =====================================================================
 // LOGOUT & HISTÓRICO DE AGENDAMENTOS (DONO DE PET)
 // =====================================================================
@@ -1527,11 +1592,14 @@ function abrirMeusAgendamentos() {
 }
 window.abrirMeusAgendamentos = abrirMeusAgendamentos;
 
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 // Restaurar sessão e ajustar navbar por tipo de usuário
 const logado = localStorage.getItem('usuarioLogado');
 if (logado) {
     try {
         usuarioLogado = JSON.parse(logado);
+<<<<<<< HEAD
         const token = localStorage.getItem('token');
         if (window.CSRFManager && token && !token.startsWith('demo-')) {
             window.CSRFManager.initialize(token).catch(err => console.error(err));
@@ -1549,6 +1617,15 @@ if (logado) {
 
         if (btnLogout) btnLogout.classList.remove('d-none');
         if (btnRegister) btnRegister.classList.add('d-none');
+=======
+        const perfil = (usuarioLogado?.perfil || usuarioLogado?.tipo || '').toLowerCase();
+        const nome   = usuarioLogado?.nome || '';
+
+        const btnPortal  = document.getElementById('btnMeuPortal');
+        const btnLabel   = document.getElementById('btnPortalLabel');
+        const btnNavLogin = document.getElementById('btnNavLogin');
+        const btnL       = document.querySelector('.btn-login');
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 
         if (perfil === 'admin' || perfil === 'administrador') {
             // Admin: mostra botão "Dashboard" na navbar
@@ -1562,6 +1639,7 @@ if (logado) {
             if (btnNavLogin) btnNavLogin.style.display = 'none';
         } else {
             // Dono de pet: atualiza o botão de login com o nome
+<<<<<<< HEAD
             if (btnL && nome) {
                 btnL.innerHTML = '<i class="fas fa-user"></i> ' + nome;
                 btnNavLogin.removeAttribute('data-bs-toggle');
@@ -1572,6 +1650,9 @@ if (logado) {
                 });
             }
             if (btnAgend) btnAgend.classList.remove('d-none');
+=======
+            if (btnL && nome) btnL.innerHTML = '<i class="fas fa-user"></i> ' + nome;
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
         }
     } catch (e) { localStorage.removeItem('usuarioLogado'); }
 }

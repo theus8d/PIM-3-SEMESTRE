@@ -25,7 +25,10 @@ namespace PetConexaoAPI.Data
             modelBuilder.Entity<Usuario>(entity =>
             {
                 entity.HasKey(e => e.Id);
+<<<<<<< HEAD
                 entity.Ignore(e => e.Senha); // Propriedade em memória para validação, não mapeada no banco de dados
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                 entity.Property(e => e.Nome).IsRequired().HasMaxLength(100);
                 entity.Property(e => e.Email).IsRequired().HasMaxLength(100);
                 entity.Property(e => e.SenhaHash).IsRequired();
@@ -39,29 +42,38 @@ namespace PetConexaoAPI.Data
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.Nome).IsRequired().HasMaxLength(100);
                 entity.Property(e => e.Cidade).IsRequired().HasMaxLength(100);
+<<<<<<< HEAD
                 entity.Property(e => e.Cep).HasMaxLength(10);
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                 entity.Property(e => e.Preco).HasPrecision(10, 2);
                 entity.Property(e => e.Avaliacao).HasPrecision(3, 1).HasDefaultValue(0);
                 entity.Property(e => e.CriadoEm).HasDefaultValueSql("CURRENT_TIMESTAMP");
                 entity.HasIndex(e => e.Cidade);
+<<<<<<< HEAD
 
                 // Relacionamento com Usuario (Login)
                 entity.HasOne<Usuario>()
                     .WithMany()
                     .HasForeignKey(e => e.UsuarioId)
                     .OnDelete(DeleteBehavior.SetNull);
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
             });
 
             modelBuilder.Entity<Agendamento>(entity =>
             {
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.Status).HasMaxLength(50).HasDefaultValue("pendente");
+<<<<<<< HEAD
                 entity.Property(e => e.PetNome).IsRequired().HasMaxLength(100);
                 entity.Property(e => e.PetTipo).IsRequired().HasMaxLength(50);
                 entity.Property(e => e.PetPorte).IsRequired().HasMaxLength(50);
                 entity.Property(e => e.Servico).IsRequired().HasMaxLength(200);
                 entity.Property(e => e.CheckIn).IsRequired();
                 entity.Property(e => e.Total).HasPrecision(10, 2);
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
                 entity.Property(e => e.CriadoEm).HasDefaultValueSql("CURRENT_TIMESTAMP");
                 
                 // Foreign Keys

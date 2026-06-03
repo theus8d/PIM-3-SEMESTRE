@@ -10,6 +10,7 @@ namespace PetConexaoAPI.DTOs
         public int CuidadorId { get; set; }
         public DateTime Data { get; set; }
         public string? Status { get; set; }
+<<<<<<< HEAD
         
         public string? PetNome { get; set; }
         public string? PetTipo { get; set; }
@@ -25,6 +26,8 @@ namespace PetConexaoAPI.DTOs
         public string? CuidadorNome { get; set; }
         public string? Cidade { get; set; }
 
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
         public DateTime CriadoEm { get; set; }
     }
 

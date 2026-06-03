@@ -31,6 +31,7 @@ CREATE TABLE `Cuidadores` (
     `Id` INT AUTO_INCREMENT PRIMARY KEY,
     `Nome` VARCHAR(100) NOT NULL,
     `Cidade` VARCHAR(100) NOT NULL,
+<<<<<<< HEAD
     `Cep` VARCHAR(10) NULL,
     `Preco` DECIMAL(10, 2) NOT NULL,
     `Descricao` LONGTEXT,
@@ -39,6 +40,13 @@ CREATE TABLE `Cuidadores` (
     `CriadoEm` DATETIME DEFAULT CURRENT_TIMESTAMP,
     `AtualizadoEm` DATETIME NULL ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (`UsuarioId`) REFERENCES `Usuarios`(`Id`) ON DELETE SET NULL,
+=======
+    `Preco` DECIMAL(10, 2) NOT NULL,
+    `Descricao` LONGTEXT,
+    `Avaliacao` DECIMAL(3, 1) DEFAULT 0,
+    `CriadoEm` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    `AtualizadoEm` DATETIME NULL ON UPDATE CURRENT_TIMESTAMP,
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
     INDEX `IX_Cuidador_Cidade` (`Cidade`)
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -51,6 +59,7 @@ CREATE TABLE `Agendamentos` (
     `CuidadorId` INT NOT NULL,
     `Data` DATETIME NOT NULL,
     `Status` VARCHAR(50) DEFAULT 'pendente',
+<<<<<<< HEAD
     `PetNome` VARCHAR(100) NOT NULL,
     `PetTipo` VARCHAR(50) NOT NULL,
     `PetPorte` VARCHAR(50) NOT NULL,
@@ -59,6 +68,8 @@ CREATE TABLE `Agendamentos` (
     `CheckOut` DATETIME NULL,
     `Notas` LONGTEXT,
     `Total` DECIMAL(10, 2) NOT NULL,
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
     `CriadoEm` DATETIME DEFAULT CURRENT_TIMESTAMP,
     `AtualizadoEm` DATETIME NULL ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (`UsuarioId`) REFERENCES `Usuarios`(`Id`) ON DELETE CASCADE,

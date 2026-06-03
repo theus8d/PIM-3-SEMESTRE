@@ -3007,6 +3007,7 @@ div[vw-plugin-wrapper] {
     .ag-steps { flex-wrap: wrap; gap: 4px; }
     .ag-step-connector { display: none; }
     .ag-summary-label { min-width: 100px; }
+<<<<<<< HEAD
 }
 
 .btn-logout {
@@ -3027,4 +3028,6 @@ div[vw-plugin-wrapper] {
     color: white !important;
     transform: translateY(-2px);
     box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3);
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 }

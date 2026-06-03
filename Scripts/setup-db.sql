@@ -32,10 +32,15 @@ CREATE TABLE IF NOT EXISTS cuidadores (
     preco DECIMAL(10, 2) NOT NULL,
     descricao TEXT,
     avaliacao DECIMAL(3, 1) NOT NULL DEFAULT 0,
+<<<<<<< HEAD
     usuarioId INT NULL,
     criadoEm TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     atualizadoEm TIMESTAMP NULL ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (usuarioId) REFERENCES usuarios(id) ON DELETE SET NULL
+=======
+    criadoEm TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    atualizadoEm TIMESTAMP NULL ON UPDATE CURRENT_TIMESTAMP
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Tabela Agendamentos
@@ -45,6 +50,7 @@ CREATE TABLE IF NOT EXISTS agendamentos (
     cuidadorId INT NOT NULL,
     data DATETIME NOT NULL,
     status VARCHAR(50) DEFAULT 'pendente',
+<<<<<<< HEAD
     petNome VARCHAR(100) NOT NULL,
     petTipo VARCHAR(50) NOT NULL,
     petPorte VARCHAR(50) NOT NULL,
@@ -53,6 +59,8 @@ CREATE TABLE IF NOT EXISTS agendamentos (
     checkOut DATETIME NULL,
     notas TEXT,
     total DECIMAL(10, 2) NOT NULL,
+=======
+>>>>>>> 78e3ffd5947e12966c6304ca525b7bba28f57eab
     criadoEm TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     atualizadoEm TIMESTAMP NULL ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (usuarioId) REFERENCES usuarios(id) ON DELETE CASCADE,
