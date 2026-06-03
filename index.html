@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetConexão - Encontre cuidadores de confiança</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- FullCalendar (para calendário) -->
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Css/index.css">
+    <link rel="stylesheet" href="Css/style.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Pet<span>Conexão</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#servicos">Serviços</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#como-funciona">Como Funciona</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cuidadores">Cuidadores</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#para-cuidadores">Para Cuidadores</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contato">Contato</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-2" id="navButtons">
+                    <button class="btn-libras" id="btnLibras" title="Ativar tradução em LIBRAS" type="button">
+                        <i class="fas fa-hands"></i> LIBRAS
+                    </button>
+                    <!-- Botão portal (visível apenas quando cuidador/admin retorna à home) -->
+                    <a id="btnMeuPortal" href="#" class="btn-portal d-none">
+                        <i class="fas fa-th-large"></i> <span id="btnPortalLabel">Meu Portal</span>
+                    </a>
+                    <button class="btn-portal d-none" id="btnNavAgendamentos" onclick="abrirMeusAgendamentos()">
+                        <i class="fas fa-calendar-alt"></i> Meus Agendamentos
+                    </button>
+                    <button class="btn-login" id="btnNavLogin" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <i class="fas fa-sign-in-alt"></i> Entrar
+                    </button>
+                    <button class="btn-register" data-bs-toggle="modal" data-bs-target="#registerModal">
+                        <i class="fas fa-user-plus"></i> Cadastrar
+                    </button>
+                    <button class="btn-logout d-none" id="btnNavLogout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Início) -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center hero-row">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h1 class="hero-title fw-bold">Encontre o cuidador perfeito para seu melhor amigo</h1>
+                    <p class="lead my-4">Conectamos donos de pets a cuidadores confiáveis na sua região. Hospedagem,
+                        creche e passeios com todo carinho que seu pet merece.</p>
+
+                    <div class="search-box">
+                        <input type="text" id="buscaCidade" placeholder="Digite sua cidade ou CEP...">
+                        <button id="btnBuscar"><i class="fas fa-search"></i> Buscar</button>
+                        <button id="btnMinhaLocalizacao" class="btn-location" type="button"
+                            title="Usar minha localização">
+                            <i class="fas fa-location-arrow"></i>
+                        </button>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-3">
+                        <a href="#cuidadores" class="btn btn-primary btn-lg"><i class="fas fa-paw"></i> Conheça
+                            cuidadores</a>
+                        <a href="#como-funciona" class="btn btn-outline-light btn-lg">Como funciona</a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1583511655826-05700d52f4d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Happy pet" class="img-fluid rounded-4 shadow">
+                </div>
+            </div>
+        </div>
+        <div class="wave wave1"></div>
+        <div class="wave wave2"></div>
+        <div class="wave wave3"></div>
+    </section>
+
+    <!-- Serviços -->
+    <section class="py-5" id="servicos" style="background:linear-gradient(180deg,#0d1224 0%,#111827 100%);">
+        <div class="container">
+            <div class="section-title text-center" data-aos="fade-up">
+                <span class="badge bg-primary">Nossos Serviços</span>
+                <h2>Cuidados completos para seu pet</h2>
+                <p class="text-muted">Profissionais qualificados e amorosos para todas as necessidades</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Hospedagem</h3>
+                        <p>Seu pet fica na casa do cuidador, recebendo atenção e carinho enquanto você viaja ou
+                            trabalha.</p>
+                        <a onclick="abrirModalServico('hospedagem')">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <h3>Creche</h3>
+                        <p>Cuidados durante o dia. Perfeito para quem trabalha fora e quer que o pet tenha companhia.
+                        </p>
+                        <a onclick="abrirModalServico('creche')">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-dog"></i>
+                        </div>
+                        <h3>Passeios</h3>
+                        <p>Caminhadas diárias para gastar energia e manter seu pet saudável e feliz.</p>
+                        <a onclick="abrirModalServico('passeios')">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Números -->
+    <section class="numbers-section" data-aos="fade-up">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-lg-3 col-6 mb-4">
+                    <div class="number-box">
+                        <h3 class="display-4 fw-bold">500+</h3>
+                        <p>Cuidadores cadastrados</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6 mb-4">
+                    <div class="number-box">
+                        <h3 class="display-4 fw-bold">2.500+</h3>
+                        <p>Serviços realizados</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6 mb-4">
+                    <div class="number-box">
+                        <h3 class="display-4 fw-bold">98%</h3>
+                        <p>Aprovação dos clientes</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6 mb-4">
+                    <div class="number-box">
+                        <h3 class="display-4 fw-bold">24/7</h3>
+                        <p>Suporte disponível</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como Funciona -->
+    <section class="how-it-works py-5" id="como-funciona">
+        <div class="container">
+            <div class="section-title text-center" data-aos="fade-up">
+                <span class="badge bg-primary">Como Funciona</span>
+                <h2>4 passos simples para cuidar do seu pet</h2>
+                <p class="text-muted">Simples, rápido e seguro</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="flip-left" data-aos-delay="100">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h4>Busque</h4>
+                        <p>Digite sua localização e encontre cuidadores próximos a você</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="flip-left" data-aos-delay="200">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h4>Conheça</h4>
+                        <p>Veja perfis detalhados, avaliações e preços</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="flip-left" data-aos-delay="300">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h4>Solicite</h4>
+                        <p>Escolha as datas e envie uma solicitação</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="flip-left" data-aos-delay="400">
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h4>Aproveite</h4>
+                        <p>Cuidador aceita e seu pet recebe todo carinho</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cuidadores em Destaque -->
+    <section class="py-5" id="cuidadores" style="background:#f8f9ff;">
+        <div class="container">
+            <div class="section-title text-center" data-aos="fade-up">
+                <span class="badge bg-primary">Profissionais</span>
+                <h2>Cuidadores em destaque</h2>
+                <p class="text-muted">Os melhores avaliados da comunidade</p>
+            </div>
+
+            <div class="row g-4" id="listaCuidadores">
+                <!-- Cards serão inseridos via JS -->
+            </div>
+
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="#cuidadores" class="btn btn-outline-primary btn-lg">Ver todos os cuidadores <i
+                        class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Por que escolher -->
+    <section class="why-choose py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Pet feliz" class="img-fluid rounded-4 shadow">
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="section-title text-start">
+                        <span class="badge bg-primary">Diferenciais</span>
+                        <h2>Por que escolher a PetConexão?</h2>
+                    </div>
+
+                    <div class="d-flex mb-4">
+                        <div class="flex-shrink-0 me-3"
+                            style="width:52px;height:52px;background:linear-gradient(135deg,rgba(65,88,208,0.12),rgba(200,80,192,0.12));border-radius:14px;display:flex;align-items:center;justify-content:center;">
+                            <i class="fas fa-shield-alt fa-lg text-primary"></i>
+                        </div>
+                        <div>
+                            <h5>Seguraça garantida</h5>
+                            <p class="text-muted">Verificamos todos os cuidadores e oferecemos seguro para seu pet.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex mb-4">
+                        <div class="flex-shrink-0 me-3"
+                            style="width:52px;height:52px;background:linear-gradient(135deg,rgba(65,88,208,0.12),rgba(200,80,192,0.12));border-radius:14px;display:flex;align-items:center;justify-content:center;">
+                            <i class="fas fa-star fa-lg text-primary"></i>
+                        </div>
+                        <div>
+                            <h5>Avaliações reais</h5>
+                            <p class="text-muted">Veja o que outros donos acharam antes de escolher.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex mb-4">
+                        <div class="flex-shrink-0 me-3"
+                            style="width:52px;height:52px;background:linear-gradient(135deg,rgba(65,88,208,0.12),rgba(200,80,192,0.12));border-radius:14px;display:flex;align-items:center;justify-content:center;">
+                            <i class="fas fa-clock fa-lg text-primary"></i>
+                        </div>
+                        <div>
+                            <h5>Suporte 24 horas</h5>
+                            <p class="text-muted">Estamos sempre disponíveis para ajudar você e seu pet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="testimonials py-5">
+        <div class="container">
+            <div class="section-title text-center" data-aos="fade-up">
+                <span class="badge bg-primary">Depoimentos</span>
+                <h2>O que dizem nossos clientes</h2>
+                <p class="text-muted">Histórias reais de quem já usou</p>
+            </div>
+
+            <div class="row g-4" id="listaDepoimentos">
+                <!-- Depoimentos via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog / Dicas -->
+    <section class="blog-section py-5">
+        <div class="container">
+            <div class="section-title text-center" data-aos="fade-up">
+                <span class="badge bg-primary">Blog</span>
+                <h2>Dicas para o bem-estar do seu pet</h2>
+                <p class="text-muted">Confira nossos artigos mais recentes</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                            alt="Blog 1">
+                        <div class="blog-card-body">
+                            <span class="badge bg-primary">Saúde</span>
+                            <h5>5 cuidados essenciais com cães no verão</h5>
+                            <p class="text-muted">Saiba como proteger seu pet do calor e hidratação.</p>
+                            <a href="javascript:void(0)" onclick="abrirBlogPost(1)">Leia mais <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                            alt="Blog 2">
+                        <div class="blog-card-body">
+                            <span class="badge bg-primary">Comportamento</span>
+                            <h5>Como lidar com a ansiedade de separação</h5>
+                            <p class="text-muted">Dicas para acalmar seu pet quando você precisa sair.</p>
+                            <a href="javascript:void(0)" onclick="abrirBlogPost(2)">Leia mais <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1533743983669-94fa5c4338ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                            alt="Blog 3">
+                        <div class="blog-card-body">
+                            <span class="badge bg-primary">Nutrição</span>
+                            <h5>Alimentação natural x ração: o que escolher?</h5>
+                            <p class="text-muted">Vantagens e desvantagens de cada opção.</p>
+                            <a href="javascript:void(0)" onclick="abrirBlogPost(3)">Leia mais <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section py-5" id="faq">
+        <div class="container">
+            <div class="section-title text-center" data-aos="fade-up">
+                <span class="badge bg-primary">FAQ</span>
+                <h2>Perguntas frequentes</h2>
+                <p class="text-muted">Tire suas dúvidas</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="accordionFAQ">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq1">
+                                    Como funciona o PetConexão?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#accordionFAQ">
+                                <div class="accordion-body">
+                                    Conectamos donos de pets a cuidadores locais. Você busca por cuidadores na sua
+                                    região, vê perfis com avaliações, preços e disponibilidade, e solicita o serviço
+                                    diretamente pela plataforma.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq2">
+                                    Como posso me tornar um cuidador?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                                <div class="accordion-body">
+                                    Basta se cadastrar como cuidador, preencher seu perfil com informações sobre você,
+                                    sua experiência, fotos e definir seus preços. Após a aprovação, você já pode começar
+                                    a receber solicitações.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq3">
+                                    É seguro deixar meu pet com um cuidador?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                                <div class="accordion-body">
+                                    Sim! Todos os cuidadores passam por um processo de verificação. Além disso, você
+                                    pode ver avaliações de outros clientes, fotos e conversar antes de fechar o serviço.
+                                    Oferecemos garantia e suporte 24h.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq4">
+                                    Como funcionam os pagamentos?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                                <div class="accordion-body">
+                                    O pagamento é processado pela plataforma de forma segura. Você paga no momento da
+                                    solicitação e o valor só é liberado para o cuidador após a conclusão do serviço,
+                                    garantindo segurança para ambos.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Para Cuidadores -->
+    <section class="py-5" id="para-cuidadores" style="background:linear-gradient(180deg,#0d1224 0%,#111827 100%);">
+        <div class="container">
+            <div class="section-title text-center" data-aos="fade-up">
+                <span class="badge bg-primary">Para Cuidadores</span>
+                <h2>Saiba como se tornar um cuidador PetConexão</h2>
+                <p class="text-muted">Ganhe dinheiro fazendo o que ama - cuidar de pets</p>
+            </div>
+
+            <div class="row g-4 mt-4">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card" id="como-se-tornar-cuidador">
+                        <div class="service-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h3>Como se tornar cuidador</h3>
+                        <p>Para se tornar um cuidador PetConexão, você precisa ter paixão por animais, ser responsável e
+                            ter experiência com pets. O processo é simples:</p>
+                        <ul class="list-unstyled mt-3" style="text-align:left;width:100%;">
+                            <li style="color:rgba(200,215,255,0.85);padding:4px 0;"><i
+                                    class="fas fa-check text-success me-2"></i> Preencher cadastro completo</li>
+                            <li style="color:rgba(200,215,255,0.85);padding:4px 0;"><i
+                                    class="fas fa-check text-success me-2"></i> Verificação de dados pessoais</li>
+                            <li style="color:rgba(200,215,255,0.85);padding:4px 0;"><i
+                                    class="fas fa-check text-success me-2"></i> Análise de perfil (5-10 dias)</li>
+                            <li style="color:rgba(200,215,255,0.85);padding:4px 0;"><i
+                                    class="fas fa-check text-success me-2"></i> Aprovação e início das atividades</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card" id="dicas-cuidar-pets">
+                        <div class="service-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Dicas para cuidar de pets</h3>
+                        <p>Oferecemos treinamento e dicas para garantir o melhor cuidado aos animais:</p>
+                        <ul class="list-unstyled mt-3" style="text-align:left;width:100%;">
+                            <li style="color:rgba(200,215,255,0.85);padding:4px 0;"><i
+                                    class="fas fa-check text-success me-2"></i> Manipulação correta de animais</li>
+                            <li style="color:rgba(200,215,255,0.85);padding:4px 0;"><i
+                                    class="fas fa-check text-success me-2"></i> Noções básicas de primeiros socorros
+                            </li>
+                            <li style="color:rgba(200,215,255,0.85);padding:4px 0;"><i
+                                    class="fas fa-check text-success me-2"></i> Alimentação e higiene</li>
+                            <li style="color:rgba(200,215,255,0.85);padding:4px 0;"><i
+                                    class="fas fa-check text-success me-2"></i> Reconhecimento de problemas
+                                comportamentais</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card" id="seguranca-responsabilidade">
+                        <div class="service-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Segurança e responsabilidade</h3>
+                        <p>A segurança é nossa prioridade. Todos os cuidadores devem:</p>
+                        <ul class="list-unstyled mt-3" style="text-align:left;width:100%;">
+                            <li style="color:rgba(200,215,255,0.85);padding:4px 0;"><i
+                                    class="fas fa-check text-success me-2"></i> Manter ambiente seguro e limpo</li>
+                            <li style="color:rgba(200,215,255,0.85);padding:4px 0;"><i
+                                    class="fas fa-check text-success me-2"></i> Respeitar protocolos de vacinação</li>
+                            <li style="color:rgba(200,215,255,0.85);padding:4px 0;"><i
+                                    class="fas fa-check text-success me-2"></i> Garantir supervisão 24/7</li>
+                            <li style="color:rgba(200,215,255,0.85);padding:4px 0;"><i
+                                    class="fas fa-check text-success me-2"></i> Manter comunicação com donos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card" id="ganhe-dinheiro">
+                        <div class="service-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h3>Ganhe dinheiro cuidando</h3>
+                        <p>Nosso modelo de remuneração é transparente e competitivo:</p>
+                        <ul class="list-unstyled mt-3" style="text-align:left;width:100%;">
+                            <li style="color:rgba(200,215,255,0.85);padding:4px 0;"><i
+                                    class="fas fa-check text-success me-2"></i> Defina seus próprios preços</li>
+                            <li style="color:rgba(200,215,255,0.85);padding:4px 0;"><i
+                                    class="fas fa-check text-success me-2"></i> Receba pagamento seguro</li>
+                            <li style="color:rgba(200,215,255,0.85);padding:4px 0;"><i
+                                    class="fas fa-check text-success me-2"></i> Bônus por avaliações excelentes</li>
+                            <li style="color:rgba(200,215,255,0.85);padding:4px 0;"><i
+                                    class="fas fa-check text-success me-2"></i> Gerencie seu próprio horário</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5" id="avaliacoes-reputacao">
+                <div class="col-lg-12">
+                    <div class="p-5 rounded-4 text-center"
+                        style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);"
+                        data-aos="fade-up">
+                        <h3 class="mb-3" style="color:#fff;">Avaliações e Reputação</h3>
+                        <p class="fs-5 mb-4" style="color:rgba(200,215,255,0.8);">Sua reputação é tudo! Cada avaliação
+                            positiva aumenta sua visibilidade e atrai mais clientes. Mantemos um sistema transparente e
+                            justo de avaliações.</p>
+                        <div class="row text-center">
+                            <div class="col-md-4 mb-3">
+                                <h5 style="color:#a0b4ff;">⭐ 4.5+</h5>
+                                <p style="color:rgba(200,215,255,0.7);">Mínima de estrelas recomendada</p>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <h5 style="color:#a0b4ff;">✅ Verificado</h5>
+                                <p style="color:rgba(200,215,255,0.7);">Perfil validado aumenta confiança</p>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <h5 style="color:#a0b4ff;">🎯 Metas</h5>
+                                <p style="color:rgba(200,215,255,0.7);">Alcance objetivos e ganhe bônus</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-lg mt-4" data-bs-toggle="modal"
+                            data-bs-target="#registerModal">
+                            <i class="fas fa-user-plus"></i> Quero ser Cuidador
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="contato-section" id="contato">
+        <div class="container">
+            <div class="section-title text-center" data-aos="fade-up">
+                <span class="badge bg-primary">Contato</span>
+                <h2>Fale com a gente</h2>
+                <p class="text-muted">Estamos aqui para ajudar você e seu pet</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="contato-info" data-aos="fade-right">
+                        <div class="d-flex align-items-center mb-4">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h5>Endereço</h5>
+                                <p class="text-muted">Rua Antônio Macedo, 505 – Tatuapé<br>São Paulo, SP - CEP:
+                                    03087-040</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-4">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h5>Telefone</h5>
+                                <p class="text-muted">(11) 91539-0006</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-4">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h5>E-mail</h5>
+                                <p class="text-muted">petconexaooficial@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h5>Horário de atendimento</h5>
+                                <p class="text-muted">Segunda a Sexta: 8h às 18h<br>Sábado: 8h às 12h<br>Domingo:
+                                    Fechado</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="contato-form" data-aos="fade-left">
+                        <form id="contatoForm" novalidate>
+
+                            <!-- Linha: Nome + E-mail -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="contatoNome" class="contato-label">
+                                        <i class="fas fa-user"></i> Seu nome
+                                    </label>
+                                    <input type="text" id="contatoNome" class="form-control contato-input"
+                                        placeholder="Ex: João Silva" required autocomplete="name">
+                                    <div class="invalid-feedback">Por favor, informe seu nome (sem números).</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contatoEmail" class="contato-label">
+                                        <i class="fas fa-envelope"></i> Seu e-mail
+                                    </label>
+                                    <input type="email" id="contatoEmail" class="form-control contato-input"
+                                        placeholder="Ex: joao@email.com" required autocomplete="email">
+                                    <div class="invalid-feedback">Por favor, informe um e-mail válido.</div>
+                                </div>
+                            </div>
+
+                            <!-- Assunto -->
+                            <div class="mb-3">
+                                <label for="contatoAssunto" class="contato-label">
+                                    <i class="fas fa-tag"></i> Assunto
+                                </label>
+                                <input type="text" id="contatoAssunto" class="form-control contato-input"
+                                    placeholder="Ex: Dúvida sobre agendamento" required>
+                                <div class="invalid-feedback">Por favor, informe o assunto.</div>
+                            </div>
+
+                            <!-- Mensagem -->
+                            <div class="mb-4">
+                                <label for="contatoMensagem" class="contato-label">
+                                    <i class="fas fa-comment-alt"></i> Mensagem
+                                </label>
+                                <textarea class="form-control contato-input" id="contatoMensagem" rows="5"
+                                    placeholder="Descreva sua dúvida ou mensagem aqui..." required></textarea>
+                                <div class="invalid-feedback">Por favor, escreva sua mensagem.</div>
+                            </div>
+
+                            <div class="contato-actions">
+                                <button type="submit" class="btn btn-primary" id="btnEnviarContato">
+                                    <i class="fas fa-paper-plane"></i> Enviar mensagem
+                                </button>
+                                <a href="https://wa.me/5511915390006" target="_blank" class="btn-whatsapp-contato">
+                                    <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+                                </a>
+                            </div>
+                            <div id="contatoFeedback" class="contato-feedback" style="display:none;"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5>PetConexão</h5>
+                    <p>Conectamos donos de pets a cuidadores de confiança. Amor e cuidado para seu melhor amigo.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/petconexaooficial/" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/5511915390006" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Links Rápidos</h5>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#como-funciona">Como Funciona</a></li>
+                        <li><a href="#cuidadores">Cuidadores</a></li>
+                        <li><a href="#para-cuidadores">Para Cuidadores</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Para Cuidadores</h5>
+                    <ul>
+                        <li><a href="#como-se-tornar-cuidador">Como se tornar cuidador</a></li>
+                        <li><a href="#dicas-cuidar-pets">Dicas para cuidar de pets</a></li>
+                        <li><a href="#seguranca-responsabilidade">Segurança e responsabilidade</a></li>
+                        <li><a href="#ganhe-dinheiro">Ganhe dinheiro cuidando</a></li>
+                        <li><a href="#avaliacoes-reputacao">Avaliações e reputação</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Boletim informativo</h5>
+                    <p>Receba dicas e novidades</p>
+                    <div class="d-flex">
+                        <input type="email" class="form-control me-2" id="newsletterEmail" placeholder="Seu e-mail">
+                        <button class="btn btn-primary" id="btnNewsletter"
+                            onclick="assinarNewsletter()">Assinar</button>
+                    </div>
+                    <div id="newsletterMsg" class="mt-2" style="display:none;"></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PetConexão. Todos os direitos reservados. | Desenvolvido para PIM III - UNIP</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot-icon" id="chatbotIcon">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <div class="chatbot-box" id="chatbotBox">
+        <div class="chatbot-header">
+            <h6>PetConexão Bot</h6>
+            <button id="closeChat"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="message bot">
+                <p>Olá! Como posso ajudar você hoje?</p>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Digite sua mensagem...">
+            <button id="sendChat"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Entrar no PetConexão</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="login-form" id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">E-mail</label>
+                            <input type="email" class="form-control" id="loginEmail" placeholder="Digite seu e-mail"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Senha</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="loginSenha"
+                                    placeholder="Digite sua senha" required>
+                                <button class="btn btn-outline-secondary" type="button" id="toggleLoginSenha">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="loginError" class="alert alert-danger d-none"></div>
+                        <button type="submit" class="btn btn-primary">Entrar</button>
+                        <div class="login-footer">
+                            <a href="#" id="esqueciSenha">Esqueci minha senha</a> | <a href="#" data-bs-dismiss="modal"
+                                data-bs-toggle="modal" data-bs-target="#registerModal">Criar conta</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered register-modal-dialog">
+            <div class="modal-content register-modal-content">
+
+                <!-- Painel Esquerdo: Decorativo -->
+                <div class="register-left-panel">
+                    <button type="button" class="btn-close btn-close-white register-close-btn"
+                        data-bs-dismiss="modal"></button>
+                    <div class="register-left-inner">
+                        <div class="register-brand">
+                            <span class="register-brand-icon">🐾</span>
+                            <span class="register-brand-name">Pet<span>Conexão</span></span>
+                        </div>
+                        <h2>Faça parte da maior comunidade pet do Brasil</h2>
+                        <p>Conectamos donos e cuidadores com segurança, carinho e praticidade.</p>
+                        <ul class="register-benefits">
+                            <li><i class="fas fa-shield-alt"></i> Cadastro 100% seguro e verificado</li>
+                            <li><i class="fas fa-star"></i> Cuidadores avaliados pela comunidade</li>
+                            <li><i class="fas fa-headset"></i> Suporte 24 horas por dia</li>
+                            <li><i class="fas fa-lock"></i> Seus dados protegidos pela LGPD</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Encontre cuidadores perto de você</li>
+                        </ul>
+                        <div class="register-left-badge">
+                            <i class="fas fa-users"></i>
+                            <span>+2.500 cadastros realizados</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel Direito: Formulário -->
+                <div class="register-right-panel">
+                    <div class="register-right-inner">
+                        <div class="register-form-header">
+                            <h4>Criar conta no PetConexão</h4>
+                            <p>Preencha os dados abaixo para começar</p>
+                        </div>
+                        <form class="login-form" id="registerForm">
+                            <div class="register-grid-2">
+                                <div class="mb-3">
+                                    <label class="form-label">Nome completo</label>
+                                    <input type="text" class="form-control" id="regNome"
+                                        placeholder="Ex: João Silva Santos" required autocomplete="name">
+                                    <div class="invalid-feedback">Por favor, informe seu nome completo (apenas letras).
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">E-mail</label>
+                                    <input type="email" class="form-control" id="regEmail"
+                                        placeholder="Ex: seu.email@exemplo.com" required autocomplete="email">
+                                    <div class="invalid-feedback">Por favor, informe um e-mail válido.</div>
+                                </div>
+                            </div>
+                            <div class="register-grid-2">
+                                <div class="mb-3">
+                                    <label class="form-label">Senha</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="regSenha"
+                                            placeholder="Mínimo 8 caracteres" required autocomplete="new-password">
+                                        <button class="btn btn-outline-secondary" type="button" id="toggleRegSenha">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="invalid-feedback">8+ caracteres, 1 maiúscula, 1 número, 1 especial.
+                                    </div>
+                                    <small class="text-muted">8+ caracteres &bull; 1 maiúscula &bull; 1 número &bull; 1
+                                        especial (!@#$)</small>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Confirmar senha</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="regConfirmaSenha"
+                                            placeholder="Repita sua senha" required autocomplete="new-password">
+                                        <button class="btn btn-outline-secondary" type="button"
+                                            id="toggleRegConfirmaSenha">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="invalid-feedback">As senhas não conferem.</div>
+                                </div>
+                            </div>
+                            <div class="register-grid-2">
+                                <div class="mb-3">
+                                    <label class="form-label">Tipo de conta</label>
+                                    <select class="form-control" id="regTipo" onchange="toggleCuidadorSection()">
+                                        <option value="dono">Dono de Pet</option>
+                                        <option value="cuidador">Cuidador</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">CEP <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="regCep" placeholder="Ex: 01310100"
+                                        maxlength="8" inputmode="numeric">
+                                    <div class="cep-error" id="cepError"></div>
+                                </div>
+                            </div>
+                            <div class="register-grid-3">
+                                <div class="mb-3">
+                                    <label class="form-label">Endereço</label>
+                                    <input type="text" class="form-control" id="regEndereco"
+                                        placeholder="Preenchimento automático" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Cidade</label>
+                                    <input type="text" class="form-control" id="regCidade" placeholder="Automático"
+                                        readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">UF</label>
+                                    <input type="text" class="form-control" id="regUf" placeholder="Auto" readonly>
+                                </div>
+                            </div>
+                            <div class="register-grid-2">
+                                <div class="mb-3">
+                                    <label class="form-label">Número <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="regNumero" placeholder="Ex: 42"
+                                        maxlength="10" inputmode="numeric" required>
+                                    <div class="invalid-feedback">Por favor, informe o número da residência.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Complemento</label>
+                                    <input type="text" class="form-control" id="regComplemento"
+                                        placeholder="Ex: Apto 12, Bloco B">
+                                </div>
+                            </div>
+
+                            <!-- ===== SEÇÃO EXCLUSIVA PARA CUIDADORES ===== -->
+                            <div id="secaoCuidador" class="cuidador-section" style="display:none;">
+                                <div class="cuidador-header-notice">
+                                    <i class="fas fa-user-check"></i>
+                                    <span>Cadastro de Cuidador — Preencha os dados abaixo</span>
+                                </div>
+                                <div class="register-grid-2">
+                                    <!-- Requisitos -->
+                                    <div class="cuidador-requisitos">
+                                        <h6><i class="fas fa-clipboard-list me-2"></i>Requisitos para aprovação</h6>
+                                        <ul>
+                                            <li><i class="fas fa-check"></i> Ter 18 anos ou mais</li>
+                                            <li><i class="fas fa-check"></i> Experiência com animais domésticos</li>
+                                            <li><i class="fas fa-check"></i> Residência adequada para pets</li>
+                                            <li><i class="fas fa-check"></i> Disponibilidade de horários</li>
+                                            <li><i class="fas fa-check"></i> CPF e RG válidos</li>
+                                            <li><i class="fas fa-check"></i> Sem histórico de maus-tratos</li>
+                                        </ul>
+                                    </div>
+                                    <!-- Período de análise -->
+                                    <div class="analise-notice">
+                                        <i class="fas fa-hourglass-half"></i>
+                                        <div>
+                                            <strong>Período de análise: 5 a 10 dias úteis</strong>
+                                            <p>Após o envio, nossa equipe analisará seu perfil e entrará em contato pelo
+                                                e-mail cadastrado.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="register-grid-2">
+                                    <!-- Upload: Currículo -->
+                                    <div class="upload-field">
+                                        <label class="upload-label">
+                                            <i class="fas fa-file-alt me-1"></i> Currículo <span
+                                                class="text-danger">*</span>
+                                            <small>PDF, DOC ou DOCX — máx. 5MB</small>
+                                        </label>
+                                        <div class="upload-drop-area" id="dropCurriculo"
+                                            onclick="document.getElementById('fileCurriculo').click()">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <p>Clique ou arraste aqui</p>
+                                            <small>1 arquivo — máx. 5MB</small>
+                                        </div>
+                                        <input type="file" id="fileCurriculo" accept=".pdf,.doc,.docx"
+                                            style="display:none">
+                                        <div id="listaCurriculo" class="file-list-container"></div>
+                                    </div>
+                                    <!-- Upload: Cursos e Certificados -->
+                                    <div class="upload-field">
+                                        <label class="upload-label">
+                                            <i class="fas fa-certificate me-1"></i> Cursos e Certificados
+                                            <small>PDF, JPG ou PNG — múltiplos</small>
+                                        </label>
+                                        <div class="upload-drop-area" id="dropCursos"
+                                            onclick="document.getElementById('fileCursos').click()">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <p>Clique ou arraste aqui</p>
+                                            <small>Múltiplos arquivos</small>
+                                        </div>
+                                        <input type="file" id="fileCursos" accept=".pdf,.jpg,.jpeg,.png" multiple
+                                            style="display:none">
+                                        <div id="listaCursos" class="file-list-container"></div>
+                                    </div>
+                                </div>
+                                <!-- Termo de aceite -->
+                                <div class="form-check cuidador-termo">
+                                    <input class="form-check-input" type="checkbox" id="checkTermosCuidador">
+                                    <label class="form-check-label" for="checkTermosCuidador">
+                                        Declaro que as informações fornecidas são verdadeiras e estou ciente do período
+                                        de análise de <strong>5 a 10 dias úteis</strong> para aprovação.
+                                    </label>
+                                </div>
+                            </div>
+                            <!-- ===== FIM SEÇÃO CUIDADORES ===== -->
+
+                            <div id="registerError" class="alert alert-danger d-none"></div>
+                            <div class="register-footer-row">
+                                <button type="submit" class="btn btn-primary register-submit-btn">
+                                    <i class="fas fa-user-plus me-2"></i>Criar minha conta
+                                </button>
+                                <div class="login-footer">
+                                    Já tem conta? <a href="#" data-bs-dismiss="modal" data-bs-toggle="modal"
+                                        data-bs-target="#loginModal">Entrar</a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Validação de Email Modal -->
+    <div class="modal fade" id="validarEmailModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Validar E-mail</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Enviamos um código de verificação para <span id="emailEnviado"></span>. Digite o código abaixo:
+                    </p>
+                    <form id="validarEmailForm">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="codigoValidacao"
+                                placeholder="Código (use 123456)" required>
+                        </div>
+                        <div id="validacaoError" class="alert alert-danger d-none"></div>
+                        <button type="submit" class="btn btn-primary">Validar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Esqueci Senha Modal -->
+    <div class="modal fade" id="esqueciSenhaModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Recuperar senha</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Digite seu e-mail para receber um link de recuperação.</p>
+                    <form id="esqueciSenhaForm">
+                        <div class="mb-3">
+                            <input type="email" class="form-control" id="recuperarEmail" placeholder="Seu e-mail"
+                                required>
+                        </div>
+                        <div id="recuperarError" class="alert alert-danger d-none"></div>
+                        <button type="submit" class="btn btn-primary w-100">Enviar link</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Detalhes do Serviço -->
+    <div class="modal fade" id="servicoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="servicoModalTitle">Detalhes do Serviço</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="servicoModalBody"> </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Perfil do Cuidador -->
+    <div class="modal fade" id="perfilCuidadorModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Perfil do Cuidador</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="perfilCuidadorBody"> </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Agendamento — Fluxo guiado 3 etapas -->
+    <div class="modal fade" id="agendamentoModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content ag-modal-content">
+                <div class="modal-header ag-modal-header">
+                    <div class="flex-grow-1">
+                        <h5 class="modal-title text-white mb-1">
+                            <i class="fas fa-calendar-check me-2"></i>Solicitar Serviço
+                        </h5>
+                        <div id="agCuidadorBanner" class="ag-cuidador-banner"></div>
+                        <div class="ag-steps mt-3">
+                            <div class="ag-step-item active" id="agStep1Pill">
+                                <span class="ag-step-num">1</span>
+                                <span class="ag-step-text">Seu Pet</span>
+                            </div>
+                            <div class="ag-step-connector"></div>
+                            <div class="ag-step-item" id="agStep2Pill">
+                                <span class="ag-step-num">2</span>
+                                <span class="ag-step-text">Data &amp; Serviço</span>
+                            </div>
+                            <div class="ag-step-connector"></div>
+                            <div class="ag-step-item" id="agStep3Pill">
+                                <span class="ag-step-num">3</span>
+                                <span class="ag-step-text">Confirmar</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white align-self-start ms-2 mt-1"
+                        data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body ag-modal-body" id="agendamentoBody">
+                    <!-- Preenchido dinamicamente pelo JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Blog -->
+    <div class="modal fade" id="blogModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="blogModalTitle">Dicas para o bem-estar do seu pet</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="blogModalBody"> </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Pagamento -->
+    <div class="modal fade" id="pagamentoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-credit-card"></i> Confirmar Pagamento</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Valor total do serviço:</p>
+                    <h3 class="text-primary mb-4" id="valorTotal">R$ 0,00</h3>
+                    <form id="pagamentoForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Forma de pagamento</label>
+                            <select class="form-control" id="formaPagamento">
+                                <option value="pix">PIX (5% desconto)</option>
+                                <option value="cartao">Cartão de Crédito</option>
+                                <option value="debito">Cartão de Débito</option>
+                            </select>
+                        </div>
+                        <div id="pagamentoError" class="alert alert-danger d-none"></div>
+                        <button type="submit" class="btn btn-primary w-100"><i class="fas fa-lock"></i> Confirmar
+                            Pagamento</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal LIBRAS -->
+    <div class="modal fade" id="librasModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-hands"></i> Acessibilidade em LIBRAS</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="mb-4">A PetConexão está comprometida com a inclusão digital. Abaixo, vídeos em Língua
+                        Brasileira de Sinais (LIBRAS) explicando os principais serviços da plataforma.</p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="libras-video-card">
+                                <div class="libras-video-placeholder"><i class="fas fa-play-circle"></i></div>
+                                <h6>Como usar a plataforma</h6>
+                                <p class="text-muted small">Vídeo em LIBRAS explicando o cadastro e busca de cuidadores
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="libras-video-card">
+                                <div class="libras-video-placeholder"><i class="fas fa-play-circle"></i></div>
+                                <h6>Como agendar um serviço</h6>
+                                <p class="text-muted small">Vídeo em LIBRAS explicando o processo de agendamento</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="libras-video-card">
+                                <div class="libras-video-placeholder"><i class="fas fa-play-circle"></i></div>
+                                <h6>Nossos serviços</h6>
+                                <p class="text-muted small">Hospedagem, creche e passeios explicados em LIBRAS</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="libras-video-card">
+                                <div class="libras-video-placeholder"><i class="fas fa-play-circle"></i></div>
+                                <h6>Segurança e confiança</h6>
+                                <p class="text-muted small">Como garantimos a segurança do seu pet, em LIBRAS</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="alert alert-info mt-4">
+                        <i class="fas fa-info-circle"></i> Para solicitar um intérprete de LIBRAS, entre em contato:
+                        <strong>petconexaooficial@gmail.com</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Meus Agendamentos (Dono de Pet) -->
+    <div class="modal fade" id="meusAgendamentosModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content" style="background:#111827; color:#fff; border:1px solid rgba(255,255,255,0.1);">
+                <div class="modal-header" style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <h5 class="modal-title"><i class="fas fa-calendar-alt text-primary me-2"></i>Meus Agendamentos</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                    <div id="meusAgendamentosLista">
+                        <!-- Será preenchido via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"
+        style="position:fixed;bottom:30px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;align-items:center;gap:10px;">
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+
+    <!-- JS Externo CSRF & Index (todas as funções da página principal) -->
+    <script src="JS/csrf-manager.js"></script>
+    <script src="JS/index.js"></script>
+
+    <!-- ===== VLibras Widget (Acessibilidade LIBRAS) ===== -->
+    <!-- Posicionado à esquerda para não conflitar com o chatbot -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        // Inicializa o widget VLibras
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+
+        // Conecta o botão da navbar ao VLibras
+        document.addEventListener('DOMContentLoaded', function () {
+            const btnNavLibras = document.getElementById('btnLibras');
+            if (btnNavLibras) {
+                // Remove o trigger do modal e redireciona ao widget
+                btnNavLibras.removeAttribute('data-bs-toggle');
+                btnNavLibras.removeAttribute('data-bs-target');
+                btnNavLibras.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    // Tenta clicar no botão do VLibras
+                    const vlBtn = document.querySelector('[vw-access-button]');
+                    if (vlBtn) {
+                        vlBtn.click();
+                    } else {
+                        // Fallback: abre modal informativo
+                        new bootstrap.Modal(document.getElementById('librasModal')).show();
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>
